@@ -20,8 +20,7 @@ class Order:
 
     def total(self) -> float:
         """Total price of the order."""
-        # BUG (on purpose): ignores quantity
-        return round(sum(item.unit_price for item in self.items), 2)
+        return round(sum(item.unit_price * item.quantity for item in self.items), 2)
 
 
 def apply_discount(order: Order, percent: float) -> float:
