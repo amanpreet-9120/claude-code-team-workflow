@@ -8,6 +8,10 @@ STOCK = {
 
 
 def in_stock(sku: str) -> bool:
+    """Return True if at least one unit of ``sku`` is in stock.
+
+    Unknown SKUs are treated as out of stock rather than raising.
+    """
     return STOCK.get(sku, {}).get("qty", 0) > 0
 
 
