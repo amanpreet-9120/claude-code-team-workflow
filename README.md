@@ -50,3 +50,8 @@ To see the hook work, create a file named `.env` containing a fake line such as 
 that value.
 
 All data is invented. Never put real secrets in this project.
+
+## Built by
+
+Amanpreet. Questions or a similar project in mind: [github.com/amanpreet-9120](https://github.com/amanpreet-9120).
+Licensed under the MIT License (see `LICENSE`).
