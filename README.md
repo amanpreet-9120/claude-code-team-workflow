@@ -18,6 +18,23 @@ configure Claude Code:
 same request was refused with "Blocked: .env files are protected". The hook can be tested without a model:
 feed it sample JSON and read the exit code (2 blocks, 0 allows).
 
+## How it works
+
+```mermaid
+flowchart LR
+    D["Developer"] --> C["Claude Code<br/>asks to edit"]
+    C --> K["Hook<br/>exit 2 blocks"]
+    K --> T["Tool runs<br/>if allowed"]
+    subgraph Shared["Shared through git"]
+        G["CLAUDE.md<br/>every session"]
+        R["Path rules<br/>only tests/"]
+        V["Review skill<br/>read-only"]
+        J[".mcp.json<br/>shared server"]
+    end
+    C -.-> Shared
+```
+
+
 ## Where this applies
 
 Any engineering team adopting Claude Code on a shared codebase:
