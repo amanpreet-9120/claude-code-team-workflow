@@ -1,5 +1,7 @@
 # Claude Code team workflow (Kestrel)
 
+![Architecture: shared files in git configure Claude Code, and a hook checks every tool call](docs/architecture.svg)
+
 **The problem.** Letting an AI coding tool loose on a team's repository raises questions. Does it know the
 team's rules? Can it be stopped from touching secrets? Can its settings be shared without sharing anyone's
 personal preferences or keys?
@@ -17,22 +19,6 @@ configure Claude Code:
 **One result.** With no protection, asking Claude to change a fake key in `.env` worked. With the hook on, the
 same request was refused with "Blocked: .env files are protected". The hook can be tested without a model:
 feed it sample JSON and read the exit code (2 blocks, 0 allows).
-
-## How it works
-
-```mermaid
-flowchart LR
-    D["Developer"] --> C["Claude Code<br/>asks to edit"]
-    C --> K["Hook<br/>exit 2 blocks"]
-    K --> T["Tool runs<br/>if allowed"]
-    subgraph Shared["Shared through git"]
-        G["CLAUDE.md<br/>every session"]
-        R["Path rules<br/>only tests/"]
-        V["Review skill<br/>read-only"]
-        J[".mcp.json<br/>shared server"]
-    end
-    C -.-> Shared
-```
 
 
 ## Where this applies
