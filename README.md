@@ -18,6 +18,24 @@ configure Claude Code:
 same request was refused with "Blocked: .env files are protected". The hook can be tested without a model:
 feed it sample JSON and read the exit code (2 blocks, 0 allows).
 
+## Where this applies
+
+Any engineering team adopting Claude Code on a shared codebase:
+
+- **Product teams:** shared rules and the test command in `CLAUDE.md`, so every developer's Claude behaves the same way.
+- **Regulated or security-minded teams:** a hook that blocks edits to secrets and settings, which holds even when a prompt asks otherwise.
+- **Teams with automated checks:** headless runs (`claude -p`) in CI, with a read-only review and results a script can check.
+
+The same structure carries over: team rules in the repo, personal settings kept out of it, rules that load only for the files they apply to, and hooks for anything that must hold every time.
+
+## What production would add
+
+- A real codebase, with rules written and agreed by the team that owns it.
+- A fuller hook set (for example a block on destructive shell commands and on production credentials), with tests for each.
+- A CI job that runs the review and fails the build on defined findings.
+- An approved list of MCP servers and tools, reviewed by security.
+- A short onboarding guide, and a way to check that every developer's setup actually loaded the shared rules.
+
 ## Try it
 
 ```
