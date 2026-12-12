@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# Local secrets and personal settings (never commit)
+.env
+.claude/settings.local.json
