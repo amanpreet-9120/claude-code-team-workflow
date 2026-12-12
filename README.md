@@ -1,4 +1,4 @@
-# Claude Code team workflow (Kestrel)
+# Claude Code team workflow
 
 ![Architecture: shared files in git configure Claude Code, and a hook checks every tool call](docs/architecture.svg)
 

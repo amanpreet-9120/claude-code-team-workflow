@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Kestrel Supply: a small Python shop for a fictional outdoor-gear retailer.
+A small Python shop for a fictional outdoor-gear retailer.
 
 ## Tests
 
